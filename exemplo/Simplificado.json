@@ -1,0 +1,412 @@
+{
+  "id": "13ec9b05-13e3-4ce0-a274-dfe796b6c75d",
+  "revision": 0,
+  "last_node_id": 161,
+  "last_link_id": 280,
+  "nodes": [
+    {
+      "id": 120,
+      "type": "F5TTSAudio",
+      "pos": [
+        90.72264571367305,
+        -632.5855744208823
+      ],
+      "size": [
+        386.1473950172806,
+        256
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "speech",
+          "type": "STRING",
+          "widget": {
+            "name": "speech"
+          },
+          "link": 279
+        },
+        {
+          "name": "speed",
+          "type": "FLOAT",
+          "widget": {
+            "name": "speed"
+          },
+          "link": 240
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            236
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-f5-tts",
+        "ver": "44b4613e67790af60f164700b28c00b588f3bfd4",
+        "Node name for S&R": "F5TTSAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "speech": true
+          },
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "F5-TTS\\fr_example.wav",
+        "",
+        123,
+        "fixed",
+        "model://model_last.pt",
+        "auto",
+        1,
+        "F5TTS_Base"
+      ]
+    },
+    {
+      "id": 121,
+      "type": "PlanTTSSpeeds",
+      "pos": [
+        -819.947504092525,
+        -121.08860362666675
+      ],
+      "size": [
+        412.77987309957905,
+        203.3784253313397
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "texts",
+          "type": "STRING",
+          "widget": {
+            "name": "texts"
+          },
+          "link": 280
+        },
+        {
+          "name": "durations",
+          "type": "FLOAT",
+          "widget": {
+            "name": "durations"
+          },
+          "link": 242
+        }
+      ],
+      "outputs": [
+        {
+          "name": "speeds",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": [
+            240
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PlanTTSSpeeds",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "",
+        0,
+        2.6,
+        0.1,
+        0.98,
+        0.1,
+        0.95
+      ]
+    },
+    {
+      "id": 160,
+      "type": "ReplaceVideoAudioFromAUDIO",
+      "pos": [
+        588.5954207067466,
+        -619.045204043998
+      ],
+      "size": [
+        401.378515625,
+        178
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 274
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "ReplaceVideoAudioFromAUDIO",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "C:\\ComfyUI-Easy-Install\\ComfyUI\\input\\video.mp4",
+        "translated",
+        "mp4",
+        "aac",
+        "192k",
+        true
+      ]
+    },
+    {
+      "id": 119,
+      "type": "AssembleAudioByTimeline",
+      "pos": [
+        -331.1809864189831,
+        -96.14892398668235
+      ],
+      "size": [
+        346.2157466866033,
+        144.48629867464138
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audios",
+          "type": "AUDIO",
+          "link": 236
+        },
+        {
+          "name": "starts",
+          "type": "FLOAT",
+          "widget": {
+            "name": "starts"
+          },
+          "link": 237
+        },
+        {
+          "name": "ends",
+          "type": "FLOAT",
+          "widget": {
+            "name": "ends"
+          },
+          "link": 238
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            274
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AssembleAudioByTimeline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "overwrite",
+        0,
+        "overwrite"
+      ]
+    },
+    {
+      "id": 123,
+      "type": "ReadSRTSubtitles",
+      "pos": [
+        -819.928732750931,
+        -628.6706530786652
+      ],
+      "size": [
+        418.8608055112895,
+        438.60441972102296
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "text",
+          "shape": 6,
+          "type": "STRING",
+          "links": [
+            279,
+            280
+          ]
+        },
+        {
+          "name": "duration",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": [
+            242
+          ]
+        },
+        {
+          "name": "start",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": [
+            237
+          ]
+        },
+        {
+          "name": "end",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": [
+            238
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReadSRTSubtitles",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "file",
+        "",
+        "G:\\\\ComfyUI\\\\ComfyUI\\\\output\\\\srt\\\\subtitles.srt",
+        1,
+        -1,
+        5,
+        true,
+        true
+      ]
+    }
+  ],
+  "links": [
+    [
+      236,
+      120,
+      0,
+      119,
+      0,
+      "AUDIO"
+    ],
+    [
+      237,
+      123,
+      2,
+      119,
+      1,
+      "FLOAT"
+    ],
+    [
+      238,
+      123,
+      3,
+      119,
+      2,
+      "FLOAT"
+    ],
+    [
+      240,
+      121,
+      0,
+      120,
+      1,
+      "FLOAT"
+    ],
+    [
+      242,
+      123,
+      1,
+      121,
+      1,
+      "FLOAT"
+    ],
+    [
+      274,
+      119,
+      0,
+      160,
+      0,
+      "AUDIO"
+    ],
+    [
+      279,
+      123,
+      0,
+      120,
+      0,
+      "STRING"
+    ],
+    [
+      280,
+      123,
+      0,
+      121,
+      0,
+      "STRING"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 2,
+      "title": "Audio Generator",
+      "bounding": [
+        -845.553930431055,
+        -722.7958563260493,
+        1348.3105575350307,
+        856.5957181208644
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Change the audio",
+      "bounding": [
+        541.161243396467,
+        -714.5775935447754,
+        486.6474680841129,
+        300.92747068290225
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7254654838852324,
+      "offset": [
+        2023.2841757884532,
+        952.3369818984015
+      ]
+    },
+    "frontendVersion": "1.38.13",
+    "workflowRendererVersion": "LG",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "ue_links": [],
+    "links_added_by_ue": []
+  },
+  "version": 0.4
+}

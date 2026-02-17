@@ -1,0 +1,728 @@
+{
+  "id": "13ec9b05-13e3-4ce0-a274-dfe796b6c75d",
+  "revision": 0,
+  "last_node_id": 161,
+  "last_link_id": 276,
+  "nodes": [
+    {
+      "id": 47,
+      "type": "Apply Whisper",
+      "pos": [
+        -1259.6777602150191,
+        -638.3188764720406
+      ],
+      "size": [
+        315,
+        146
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 269
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "segments_alignment",
+          "type": "whisper_alignment",
+          "links": [
+            210
+          ]
+        },
+        {
+          "name": "words_alignment",
+          "type": "whisper_alignment",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "title": "Load Audio/Video (Input) + Path",
+      "properties": {
+        "cnr_id": "ComfyUI-Whisper",
+        "ver": "c67c040559c013833dedb0737df14182dc5043cc",
+        "Node name for S&R": "Apply Whisper",
+        "aux_id": "yuvraj108c/ComfyUI-Whisper",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "large",
+        "English",
+        ""
+      ]
+    },
+    {
+      "id": 94,
+      "type": "Save SRT",
+      "pos": [
+        -1223.8988313358,
+        -402.43503846868873
+      ],
+      "size": [
+        270,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "alignment",
+          "type": "whisper_alignment",
+          "link": 210
+        }
+      ],
+      "outputs": [
+        {
+          "name": "srt_path",
+          "type": "STRING",
+          "links": [
+            244
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "ComfyUI-Whisper",
+        "ver": "c67c040559c013833dedb0737df14182dc5043cc",
+        "Node name for S&R": "Save SRT",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "subtitles"
+      ]
+    },
+    {
+      "id": 123,
+      "type": "ReadSRTSubtitles",
+      "pos": [
+        -819.928732750931,
+        -628.6706530786652
+      ],
+      "size": [
+        418.8608055112895,
+        438.60441972102296
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "srt_file",
+          "type": "STRING",
+          "widget": {
+            "name": "srt_file"
+          },
+          "link": 244
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "shape": 6,
+          "type": "STRING",
+          "links": [
+            272
+          ]
+        },
+        {
+          "name": "duration",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": [
+            242
+          ]
+        },
+        {
+          "name": "start",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": [
+            237
+          ]
+        },
+        {
+          "name": "end",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": [
+            238
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReadSRTSubtitles",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "file",
+        "",
+        "G:\\\\ComfyUI\\\\ComfyUI\\\\output\\\\srt\\\\segments0.srt",
+        1,
+        -1,
+        5,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 122,
+      "type": "GFDeepTranslate",
+      "pos": [
+        -357.85665618260646,
+        -326.47994801844675
+      ],
+      "size": [
+        400,
+        150
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 271
+        }
+      ],
+      "outputs": [
+        {
+          "name": "translated_text",
+          "type": "STRING",
+          "links": [
+            239,
+            241
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "GF_translate",
+        "ver": "bc000d787ff1903c991ac1bc3f5015f9b7f2a091",
+        "Node name for S&R": "GFDeepTranslate",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "text": true
+          },
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "",
+        "auto",
+        "portuguese"
+      ]
+    },
+    {
+      "id": 159,
+      "type": "NumbersToWords",
+      "pos": [
+        -362.23388585242213,
+        -609.2724304595324
+      ],
+      "size": [
+        400,
+        208
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 272
+        }
+      ],
+      "outputs": [
+        {
+          "name": "text",
+          "shape": 6,
+          "type": "STRING",
+          "links": [
+            271
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "NumbersToWords",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "",
+        true,
+        "EN",
+        "",
+        true,
+        "en"
+      ]
+    },
+    {
+      "id": 121,
+      "type": "PlanTTSSpeeds",
+      "pos": [
+        -819.947504092525,
+        -121.08860362666675
+      ],
+      "size": [
+        412.77987309957905,
+        203.3784253313397
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "texts",
+          "type": "STRING",
+          "widget": {
+            "name": "texts"
+          },
+          "link": 241
+        },
+        {
+          "name": "durations",
+          "type": "FLOAT",
+          "widget": {
+            "name": "durations"
+          },
+          "link": 242
+        }
+      ],
+      "outputs": [
+        {
+          "name": "speeds",
+          "shape": 6,
+          "type": "FLOAT",
+          "links": [
+            240
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PlanTTSSpeeds",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "",
+        0,
+        2.6,
+        0.1,
+        0.98,
+        0.1,
+        0.95
+      ]
+    },
+    {
+      "id": 120,
+      "type": "F5TTSAudio",
+      "pos": [
+        90.72264571367305,
+        -632.5855744208823
+      ],
+      "size": [
+        386.1473950172806,
+        256
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "speech",
+          "type": "STRING",
+          "widget": {
+            "name": "speech"
+          },
+          "link": 239
+        },
+        {
+          "name": "speed",
+          "type": "FLOAT",
+          "widget": {
+            "name": "speed"
+          },
+          "link": 240
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            236
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-f5-tts",
+        "ver": "44b4613e67790af60f164700b28c00b588f3bfd4",
+        "Node name for S&R": "F5TTSAudio",
+        "ue_properties": {
+          "widget_ue_connectable": {
+            "speech": true
+          },
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "F5-TTS\\fr_example.wav",
+        "",
+        123,
+        "fixed",
+        "model://model_last.pt",
+        "auto",
+        1,
+        "F5TTS_Base"
+      ]
+    },
+    {
+      "id": 155,
+      "type": "LoadMediaAudioWithPath",
+      "pos": [
+        -1601.9053284671586,
+        -633.5372730690661
+      ],
+      "size": [
+        312.648046875,
+        190
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            269
+          ]
+        },
+        {
+          "name": "duration",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "start_time",
+          "type": "FLOAT",
+          "links": null
+        },
+        {
+          "name": "file_path",
+          "type": "STRING",
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadMediaAudioWithPath",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "version": "7.5.2"
+        }
+      },
+      "widgets_values": [
+        "Audio.mp3",
+        0,
+        0,
+        "choose file to upload"
+      ]
+    },
+    {
+      "id": 119,
+      "type": "AssembleAudioByTimeline",
+      "pos": [
+        -339.4515384070209,
+        -89.2567973299842
+      ],
+      "size": [
+        346.2157466866033,
+        144.48629867464138
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audios",
+          "type": "AUDIO",
+          "link": 236
+        },
+        {
+          "name": "starts",
+          "type": "FLOAT",
+          "widget": {
+            "name": "starts"
+          },
+          "link": 237
+        },
+        {
+          "name": "ends",
+          "type": "FLOAT",
+          "widget": {
+            "name": "ends"
+          },
+          "link": 238
+        }
+      ],
+      "outputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            276
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AssembleAudioByTimeline",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "7.5.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "widgets_values": [
+        "overwrite",
+        0,
+        "overwrite"
+      ]
+    },
+    {
+      "id": 161,
+      "type": "SaveAudioMP3",
+      "pos": [
+        579.1828497808552,
+        -609.1090743948222
+      ],
+      "size": [
+        270,
+        136
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 276
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "ver": "0.12.3",
+        "Node name for S&R": "SaveAudioMP3"
+      },
+      "widgets_values": [
+        "audio/ComfyUI",
+        "128k"
+      ]
+    }
+  ],
+  "links": [
+    [
+      210,
+      47,
+      1,
+      94,
+      0,
+      "whisper_alignment"
+    ],
+    [
+      236,
+      120,
+      0,
+      119,
+      0,
+      "AUDIO"
+    ],
+    [
+      237,
+      123,
+      2,
+      119,
+      1,
+      "FLOAT"
+    ],
+    [
+      238,
+      123,
+      3,
+      119,
+      2,
+      "FLOAT"
+    ],
+    [
+      239,
+      122,
+      0,
+      120,
+      0,
+      "STRING"
+    ],
+    [
+      240,
+      121,
+      0,
+      120,
+      1,
+      "FLOAT"
+    ],
+    [
+      241,
+      122,
+      0,
+      121,
+      0,
+      "STRING"
+    ],
+    [
+      242,
+      123,
+      1,
+      121,
+      1,
+      "FLOAT"
+    ],
+    [
+      244,
+      94,
+      0,
+      123,
+      0,
+      "STRING"
+    ],
+    [
+      269,
+      155,
+      0,
+      47,
+      0,
+      "AUDIO"
+    ],
+    [
+      271,
+      159,
+      0,
+      122,
+      0,
+      "STRING"
+    ],
+    [
+      272,
+      123,
+      0,
+      159,
+      0,
+      "STRING"
+    ],
+    [
+      276,
+      119,
+      0,
+      161,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Subtitle Generator",
+      "bounding": [
+        -1631.3042621094041,
+        -729.409346016206,
+        726.0075335411906,
+        420.2202971103951
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "Audio Generator",
+      "bounding": [
+        -845.553930431055,
+        -722.7958563260493,
+        1348.3105575350307,
+        856.5957181208644
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "Change the audio",
+      "bounding": [
+        549.431795384505,
+        -715.9560188761152,
+        336.3991069680883,
+        283.00794137548644
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.7254654838852324,
+      "offset": [
+        2086.6917410300753,
+        948.2017059043824
+      ]
+    },
+    "frontendVersion": "1.38.13",
+    "workflowRendererVersion": "LG",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true,
+    "ue_links": [],
+    "links_added_by_ue": []
+  },
+  "version": 0.4
+}
