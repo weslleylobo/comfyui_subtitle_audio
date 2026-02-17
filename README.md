@@ -22,6 +22,10 @@ Este repositório fornece **nós customizados** e **workflows prontos** para tra
 
 ---
 
+![Tela do workflow](Tela.png)
+
+
+
 ## ✨ O que funciona bem
 
 - ⚡ Fluxo rápido e automático (do arquivo até o vídeo ou áudio final).
